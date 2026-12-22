@@ -1,66 +1,36 @@
 
-const db = supabase.createClient(
-  'https://ilzshvknpwbihcmwprom.supabase.co',
-  'sb_publishable_2pPhoOoVZSeF7jLG7E7y0A_eHIGtMuc'
-);
-
-const $ = id => document.getElementById(id);
-
-const data = () => ({
-  email: $('email').value.trim(),
-  password: $('password').value
-});
-
-// Загрузка вопросов
-async function load() {
-  const { data, error } = await db
-    .from('quiz_questions')
-    .select('*');
-
-  if (error) {
-    $('message').textContent = error.message;
-    return;
-  }
-
-  $('list').replaceChildren(
-    ...data.map(q => {
-      const li = document.createElement('li');
-      li.textContent = q.question;
-      return li;
-    })
-  );
-}
-
-// Регистрация
 $('signup').onclick = async () => {
-  const { error } = await db.auth.signUp(data());
+  const email = $('email').value.trim();
+  const password = $('password').value;
 
-  $('message').textContent = error
-    ? error.message
-    : 'Регистрация выполнена. Проверьте почту.';
-};
-
-// Вход
-$('login').onclick = async () => {
-  const { error } = await db.auth.signInWithPassword(data());
-
-  $('message').textContent = error
-    ? error.message
-    : 'Вы успешно вошли!';
-
-  if (!error) {
-    await load();
-  }
-};
-
-// Проверка существующей сессии
-db.auth.getSession().then(({ data, error }) => {
-  if (error) {
-    $('message').textContent = error.message;
+  if (!email || password.length < 6) {
+    $('message').textContent =
+      'Введите email и пароль (минимум 6 символов)';
     return;
   }
 
-  if (data.session) {
-    load();
+  $('signup').disabled = true;
+
+  try {
+    const { data: result, error } = await db.auth.signUp({
+      email,
+      password
+    });
+
+    if (error) {
+      $('message').textContent = error.message;
+      return;
+    }
+
+    if (result.session) {
+      $('message').textContent =
+        'Регистрация успешна! Добро пожаловать!';
+      await load();
+    } else {
+      $('message').textContent =
+        'Аккаунт создан. Войдите в систему.';
+    }
+  } finally {
+    $('signup').disabled = false;
   }
-});
+};
