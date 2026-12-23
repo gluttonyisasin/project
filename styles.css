@@ -32,3 +32,38 @@
 .profile-panel p{font-size:11px;color:var(--muted);margin:0 0 12px}
 @media(max-width:900px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.module-grid{grid-template-columns:1fr}.user-email{display:none}.profile-panel{align-items:flex-start;padding:17px}}
+
+
+/* Прогресс, уроки, рейтинг и тестовый экран */
+.module-card.is-complete{border:1px solid #9bdcc8;box-shadow:0 8px 24px #16a88a18}
+.complete-stamp{position:absolute;right:12px;bottom:10px;background:#fff;color:#12866f;padding:7px 9px;border-radius:8px;font-size:9px;z-index:2}
+.done-tag{background:#e5faf4;color:#13866f;padding:6px 9px;border-radius:7px;font-weight:800}
+.lesson-list{display:grid;gap:7px;margin-top:13px}
+.lesson-row{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:10px;border:1px solid #edf0f6;border-radius:10px;background:#fbfcff;color:var(--ink);font-size:11px;font-weight:700}
+.lesson-row:hover{border-color:#c9ceff;background:#f4f5ff}
+.lesson-row small{margin-left:auto;color:var(--muted);font-size:9px;font-weight:600;white-space:nowrap}
+.lesson-row.lesson-done{background:#edfaf5;border-color:#bce9da;color:#147e69}
+.lesson-state{width:22px;height:22px;display:grid;place-items:center;flex:none;border-radius:7px;background:#eef0ff;color:var(--blue);font-weight:900}
+.lesson-done .lesson-state{background:#16a88a;color:white}
+.no-lessons{padding:12px;color:var(--muted);font-size:10px;background:#fafbff;border-radius:9px}
+.lesson-card{width:min(100%,680px)}
+.lesson-content{font-size:13px;line-height:1.75;color:#626d89;white-space:pre-wrap;margin-bottom:18px}
+.question-count{font-size:10px;letter-spacing:1px;color:var(--teal);font-weight:800;margin:12px 0}
+.answer-list{display:grid;gap:8px}
+.answer-option{margin:0}
+.lesson-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.lesson-actions .muted{margin:0}
+.result-note{text-align:center;background:#fff7e9;border-radius:13px;padding:22px;color:#94651a;line-height:1.7}
+.results-list,.rating-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px}
+.result-row,.rating-row{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid #f0f1f7}
+.result-row:last-child,.rating-row:last-child{border-bottom:0}
+.result-check{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#e5faf4;color:#13866f;font-weight:900}
+.result-row>div{display:grid;gap:4px;flex:1}
+.result-row small{font-size:10px;color:var(--muted)}
+.rating-heading{display:grid;grid-template-columns:70px 1fr 70px;padding:7px 4px;color:var(--muted);font-size:10px;border-bottom:1px solid var(--line)}
+.rating-row{display:grid;grid-template-columns:70px 1fr 70px}
+.rating-row>b{text-align:right;color:var(--navy)}
+.rank{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#f0f2fa;color:#64708f}
+.rank-1{background:#fff3cf;color:#b27b12}.rank-2{background:#edf0f7;color:#65718b}.rank-3{background:#fbe8dc;color:#a66a3c}
+.rating-name{font-weight:800;color:var(--navy);font-size:12px}
+@media(max-width:760px){.lesson-actions{align-items:stretch;flex-direction:column}.lesson-actions .primary-btn{width:100%}.rating-heading,.rating-row{grid-template-columns:48px 1fr 58px}.results-list,.rating-panel{padding:9px 12px}}

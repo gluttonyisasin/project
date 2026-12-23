@@ -1,42 +1,97 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1b2352"><title>Учись — уроки</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b2352">
+  <title>Учись — уроки</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#" data-page="lessons"><span class="brand-mark">✓</span><span><b>УЧИСЬ</b><small>образовательная платформа</small></span></a>
-  <div class="top-actions"><button class="icon-btn mobile-menu" id="mobileMenu" aria-label="Меню">☰</button><span id="userEmail" class="user-email"></span><button class="login-link" id="openAuth">Войти</button><button class="primary-btn small" id="openRegister">Регистрация</button></div>
+  <div class="top-actions">
+    <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="Меню">☰</button>
+    <span id="userEmail" class="user-email"></span>
+    <button class="login-link" id="openAuth">Войти</button>
+    <button class="primary-btn small" id="openRegister">Регистрация</button>
+  </div>
 </header>
+
 <div class="layout">
-<aside class="sidebar" id="sidebar">
-  <div class="side-caption">ОБУЧЕНИЕ</div>
-  <button class="side-link active" data-page="lessons"><span>▤</span> Уроки</button>
-  <button class="side-link" data-page="results"><span>◷</span> Мои результаты</button>
-  <button class="side-link" data-page="rating"><span>★</span> Рейтинг</button>
-  <button class="side-link" data-page="profile"><span>♙</span> Мой профиль</button>
-  <div class="sidebar-note"><span class="note-icon">✦</span><b>Учиться интересно!</b><p>Проходи уроки, отслеживай достижения и двигайся вперёд шаг за шагом.</p></div>
-</aside>
-<main class="main" id="main">
-  <section class="hero" id="hero">
-    <div class="hero-copy"><span class="eyebrow">ТВОЯ УЧЕБНАЯ ПЛАТФОРМА</span><h1>Знания — твоя<br><em>суперсила!</em></h1><p>Изучай материалы, проходи уроки и следи за своим прогрессом.</p><button class="primary-btn" data-scroll="modules">Перейти к модулям <span>→</span></button><div class="hero-pills"><span>✦ Три учебных модуля</span><span>✓ Личный прогресс</span></div></div>
-    <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-card"><div class="art-card-top">ТВОЙ ПРОГРЕСС <span>✦</span></div><strong>0%</strong><small>путь только начинается</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="art-sticker">⭐</div><div class="art-book">📚</div></div>
-  </section>
-  <section class="stats-grid" id="stats"><article class="stat-card"><span class="stat-icon mint">▤</span><div><b>3</b><small>учебных модуля</small></div></article><article class="stat-card"><span class="stat-icon coral">✓</span><div><b id="completedCount">0</b><small>завершённых уроков</small></div></article><article class="stat-card"><span class="stat-icon amber">✦</span><div><b id="totalProgress">0%</b><small>общий прогресс</small></div></article></section>
-  <section class="content-section" id="modules">
-    <div class="section-heading"><div><span class="eyebrow">ТВОЙ ПЛАН ОБУЧЕНИЯ</span><h2 id="sectionTitle">Три учебных модуля</h2></div></div>
-    <p class="section-intro" id="sectionIntro">Каждый модуль будет содержать последовательность уроков и собственную шкалу прогресса. Наполнение и система учёта прогресса добавим следующим этапом.</p>
-    <div class="module-grid" id="moduleGrid"></div>
-    <div id="secondaryContent"></div>
-  </section>
-  <section class="bottom-banner"><div><span class="eyebrow">КАЖДЫЙ ШАГ — ДОСТИЖЕНИЕ</span><h2>Пробуй. Учись. Побеждай!</h2><p>Твой прогресс будет сохраняться в личном профиле.</p></div><div class="banner-emoji">🚀</div></section>
-  <footer>© 2026 Учись — образовательная платформа <span>Сделано для любознательных</span></footer>
-</main></div>
-<div class="modal" id="authModal" aria-hidden="true"><div class="modal-card auth-card"><button class="modal-close" data-close>×</button><div class="auth-logo">✓</div><h2 id="authTitle">Вход в аккаунт</h2><p class="muted" id="authSubtitle">Продолжай учиться и сохраняй результаты</p><form id="authForm"><label class="field-label">Электронная почта<input type="email" id="authEmail" placeholder="name@example.com" required></label><label class="field-label">Пароль<input type="password" id="authPassword" placeholder="Не менее 6 символов" minlength="6" required></label><button class="primary-btn full" type="submit" id="authSubmit">Войти</button></form><p class="switch-auth" id="authSwitch">Нет аккаунта? <button id="switchAuth" type="button">Зарегистрироваться</button></p><p class="auth-hint">Авторизация подключается к существующему проекту Supabase.</p></div></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-caption">ОБУЧЕНИЕ</div>
+    <button class="side-link active" data-page="lessons"><span>▤</span> Уроки</button>
+    <button class="side-link" data-page="results"><span>◷</span> Мои результаты</button>
+    <button class="side-link" data-page="rating"><span>★</span> Рейтинг</button>
+    <button class="side-link" data-page="profile"><span>♙</span> Мой профиль</button>
+    <div class="sidebar-note"><span class="note-icon">✦</span><b>Учиться интересно!</b><p>Проходи уроки, отслеживай достижения и двигайся вперёд шаг за шагом.</p></div>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">ТВОЯ УЧЕБНАЯ ПЛАТФОРМА</span>
+        <h1>Знания — твоя<br><em>суперсила!</em></h1>
+        <p>Изучай материалы, проходи уроки и следи за своим прогрессом.</p>
+        <button class="primary-btn" data-scroll="modules">Перейти к модулям <span>→</span></button>
+        <div class="hero-pills"><span>✦ Учебные модули</span><span>✓ Личный прогресс</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-card"><div class="art-card-top">ТВОЙ ПРОГРЕСС <span>✦</span></div><strong id="heroProgress">0%</strong><small>каждый урок приближает к цели</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="art-sticker">⭐</div><div class="art-book">📚</div>
+      </div>
+    </section>
+
+    <section class="stats-grid" id="stats">
+      <article class="stat-card"><span class="stat-icon mint">▤</span><div><b id="moduleCount">0</b><small>учебных модулей</small></div></article>
+      <article class="stat-card"><span class="stat-icon coral">✓</span><div><b id="completedCount">0</b><small>завершённых уроков</small></div></article>
+      <article class="stat-card"><span class="stat-icon amber">✦</span><div><b id="totalProgress">0%</b><small>общий прогресс</small></div></article>
+    </section>
+
+    <section class="content-section" id="modules">
+      <div class="section-heading"><div><span class="eyebrow">ТВОЙ ПЛАН ОБУЧЕНИЯ</span><h2 id="sectionTitle">Учебные модули</h2></div><button class="text-btn" id="refreshButton">Обновить ↻</button></div>
+      <p class="section-intro" id="sectionIntro">Выбирай урок, изучай материал и проверяй свои знания.</p>
+      <div class="module-grid" id="moduleGrid"></div>
+      <div id="secondaryContent"></div>
+    </section>
+
+    <section class="bottom-banner"><div><span class="eyebrow">КАЖДЫЙ ШАГ — ДОСТИЖЕНИЕ</span><h2>Пробуй. Учись. Побеждай!</h2><p>Войдите в аккаунт, чтобы сохранять прогресс и участвовать в рейтинге.</p></div><div class="banner-emoji">🚀</div></section>
+    <footer>© 2026 Учись — образовательная платформа <span>Сделано для любознательных</span></footer>
+  </main>
+</div>
+
+<div class="modal" id="authModal" aria-hidden="true">
+  <div class="modal-card auth-card">
+    <button class="modal-close" data-close aria-label="Закрыть">×</button>
+    <div class="auth-logo">✓</div><h2 id="authTitle">Вход в аккаунт</h2>
+    <p class="muted" id="authSubtitle">Продолжай учиться и сохраняй результаты</p>
+    <form id="authForm">
+      <label class="field-label" id="nameField" hidden>Имя для рейтинга<input type="text" id="authName" maxlength="40" placeholder="Как тебя показывать в рейтинге?"></label>
+      <label class="field-label">Электронная почта<input type="email" id="authEmail" placeholder="name@example.com" required></label>
+      <label class="field-label">Пароль<input type="password" id="authPassword" placeholder="Не менее 6 символов" minlength="6" required></label>
+      <button class="primary-btn full" type="submit" id="authSubmit">Войти</button>
+    </form>
+    <p class="switch-auth" id="authSwitch">Нет аккаунта? <button id="switchAuth" type="button">Зарегистрироваться</button></p>
+    <p class="auth-hint">Гости могут изучать опубликованные уроки. Для сохранения прогресса нужен аккаунт.</p>
+  </div>
+</div>
+
+<div class="modal" id="lessonModal" aria-hidden="true">
+  <div class="modal-card lesson-card">
+    <button class="modal-close" data-close aria-label="Закрыть">×</button>
+    <div class="quiz-kicker" id="lessonKicker">УРОК</div>
+    <h2 class="quiz-title" id="lessonTitle"></h2>
+    <div id="lessonContent" class="lesson-content"></div>
+    <div id="lessonQuestions"></div>
+    <div class="lesson-actions" id="lessonActions"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
