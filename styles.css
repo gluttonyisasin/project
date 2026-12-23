@@ -67,3 +67,4 @@
 .rank-1{background:#fff3cf;color:#b27b12}.rank-2{background:#edf0f7;color:#65718b}.rank-3{background:#fbe8dc;color:#a66a3c}
 .rating-name{font-weight:800;color:var(--navy);font-size:12px}
 @media(max-width:760px){.lesson-actions{align-items:stretch;flex-direction:column}.lesson-actions .primary-btn{width:100%}.rating-heading,.rating-row{grid-template-columns:48px 1fr 58px}.results-list,.rating-panel{padding:9px 12px}}
+[hidden] { display: none !important; }
