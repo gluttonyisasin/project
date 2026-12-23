@@ -1,26 +1,97 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Вопросы</title>
+  <meta name="theme-color" content="#1b2352">
+  <title>Учись и проверяй себя</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Мой сайт — Вопросы</h1>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home" aria-label="На главную">
+      <span class="brand-mark">✓</span><span><b>УЧИСЬ</b><small>образовательная платформа</small></span>
+    </a>
+    <div class="top-actions">
+      <button class="icon-btn mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+      <button class="login-link" id="openAuth">Войти</button>
+      <button class="primary-btn small" id="openRegister">Регистрация</button>
+    </div>
+  </header>
 
-  <input id="email" type="email" placeholder="Email">
-  <input id="password" type="password" placeholder="Пароль">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-caption">ОБУЧЕНИЕ</div>
+      <button class="side-link active" data-page="home"><span>⌂</span> Главная</button>
+      <button class="side-link" data-page="tests"><span>▤</span> Тесты</button>
+      <button class="side-link" data-page="surveys"><span>☷</span> Опросы</button>
+      <button class="side-link" data-page="quizzes"><span>🏆</span> Квизы</button>
+      <button class="side-link" data-page="crosswords"><span>▦</span> Кроссворды</button>
+      <button class="side-link" data-page="dialogues"><span>☏</span> Диалоги</button>
+      <button class="side-link" data-page="lessons"><span>▣</span> Уроки</button>
+      <div class="side-caption second">МОЙ ПРОГРЕСС</div>
+      <button class="side-link" data-page="results"><span>◷</span> Мои результаты</button>
+      <button class="side-link" data-page="rating"><span>★</span> Рейтинг</button>
+      <div class="sidebar-note"><span class="note-icon">✦</span><b>Учиться интересно!</b><p>Проверяй знания, зарабатывай баллы и открывай новые достижения.</p></div>
+    </aside>
 
-  <button id="signup">Регистрация</button>
-  <button id="login">Войти</button>
+    <main class="main" id="main">
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">ОБУЧЕНИЕ МОЖЕТ БЫТЬ ИНТЕРЕСНЫМ</span>
+          <h1>Знания — твоя<br><em>суперсила!</em></h1>
+          <p>Проходи тесты, играй в квизы и следи за своими успехами.</p>
+          <button class="primary-btn" data-goto="tests">Начать обучение <span>→</span></button>
+          <div class="hero-pills"><span>✦ Интересные задания</span><span>✓ Мгновенные результаты</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-card"><div class="art-card-top">ТВОЙ ПРОГРЕСС <span>✦</span></div><strong>56</strong><small>баллов сегодня</small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="art-sticker">⭐</div><div class="art-book">📚</div>
+        </div>
+      </section>
 
-  <p id="message"></p>
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon mint">▤</span><div><b>120+</b><small>учебных тестов</small></div></article>
+        <article class="stat-card"><span class="stat-icon coral">🏆</span><div><b>8</b><small>категорий заданий</small></div></article>
+        <article class="stat-card"><span class="stat-icon amber">✦</span><div><b>∞</b><small>возможностей учиться</small></div></article>
+      </section>
 
-  <h2>Список вопросов</h2>
-  <ul id="list"></ul>
+      <section class="content-section" id="catalogSection">
+        <div class="section-heading"><div><span class="eyebrow">ВЫБИРАЙ И ИЗУЧАЙ</span><h2 id="sectionTitle">Популярные тесты</h2></div><button class="text-btn" data-goto="tests">Все задания →</button></div>
+        <div class="search-row"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Что будем изучать?"></label><button class="filter-chip active" data-grade="all">Все классы</button><button class="filter-chip" data-grade="1">1 класс</button><button class="filter-chip" data-grade="2">2 класс</button><button class="filter-chip" data-grade="3">3 класс</button><button class="filter-chip" data-grade="4">4 класс</button></div>
+        <div class="category-row" id="categoryRow">
+          <button class="category active" data-category="all">Все предметы</button><button class="category" data-category="world">Окружающий мир</button><button class="category" data-category="math">Математика</button><button class="category" data-category="russian">Русский язык</button><button class="category" data-category="reading">Литературное чтение</button>
+        </div>
+        <div class="test-grid" id="testGrid"></div>
+      </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js"></script>
+      <section class="bottom-banner"><div><span class="eyebrow">КАЖДЫЙ ШАГ — ДОСТИЖЕНИЕ</span><h2>Пробуй. Учись. Побеждай!</h2><p>Регулярная практика помогает становиться увереннее каждый день.</p></div><div class="banner-emoji">🚀</div></section>
+      <footer>© 2026 Учись — образовательная платформа <span>Сделано для любознательных</span></footer>
+    </main>
+  </div>
+
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-card auth-card">
+      <button class="modal-close" data-close aria-label="Закрыть">×</button>
+      <div class="auth-logo">✓</div><h2 id="authTitle">Вход в аккаунт</h2><p class="muted" id="authSubtitle">Продолжай учиться и сохраняй результаты</p>
+      <form id="authForm">
+        <label class="field-label">Электронная почта<input type="email" id="authEmail" placeholder="name@example.com" required></label>
+        <label class="field-label">Пароль<input type="password" id="authPassword" placeholder="Не менее 6 символов" minlength="6" required></label>
+        <button class="primary-btn full" type="submit" id="authSubmit">Войти</button>
+      </form>
+      <p class="switch-auth" id="authSwitch">Нет аккаунта? <button id="switchAuth">Зарегистрироваться</button></p>
+      <p class="auth-hint">Сейчас это демонстрационный интерфейс. Подключение реальной авторизации будет следующим этапом.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="testModal" aria-hidden="true">
+    <div class="modal-card test-modal-card">
+      <button class="modal-close" data-close aria-label="Закрыть">×</button>
+      <div id="testContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
 </body>
 </html>
